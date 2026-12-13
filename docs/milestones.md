@@ -75,6 +75,8 @@ See the [launch and rollback runbook](deployment.md) for verification commands a
 
 ## Production closeout | November 18, 2026
 
+Historical snapshot. See the December follow-up below for the current deployment.
+
 PR #1 merged the five milestone commits into GitHub main at `0b6a60d`. The owner published the Netlify site. Repository implementation and deployment are complete. The following results supersede the prelaunch 404 checks.
 
 | Production check | Result |
@@ -87,3 +89,11 @@ PR #1 merged the five milestone commits into GitHub main at `0b6a60d`. The owner
 | Production mobile lab audit | Lighthouse 12.8.2: performance 100, accessibility 100, SEO 92, LCP 1.5 seconds, CLS 0. The only SEO deduction was Lighthouse's inability to download robots.txt. Independent requests, including one with a crawler user agent, returned the allow rule and correct sitemap. Live Google indexing and field performance remain unverified. |
 
 Outstanding owner checks: authenticated Gumroad seller test receipt, public reply-to identity and seven-file delivery; physical-phone review; public bio and Git attribution sign-off; Search Console ownership/indexing and Netlify dashboard reporting. These remain open in the release record. The public checkout test cannot verify them.
+
+## Production follow-up | December 13, 2026
+
+Reviewed GitHub main at `0ff1014`. The homepage returned 200. All five purchase links used the direct checkout query. Both the offer and rendered Gumroad checkout showed $19. The three editorial photos decoded and the page fit at 360, 390, 768, 1024 and 1440 CSS pixels.
+
+The owner's dashboard confirms Netlify Web Analytics is active with a 24-hour view. The current site loads Meta Pixel, includes a Search Console verification tag and lacks the previous CSP. November's performance and tracking results describe the older release. See the [reporting instructions](analytics-plan.md).
+
+The production build succeeded. The launch test stopped at the missing CSP assertion. Quick Exit passed scripted mouse, touch and keyboard runs. Its script-disabled test stopped at image decoding. The new external pixel fallback is outside the local test fixture. Verify that path and the tracking behavior separately before closing those regressions.

@@ -2,7 +2,15 @@
 
 ## Launch decision
 
-Use Netlify Web Analytics for aggregate traffic and Gumroad's product-filtered sales dashboard for orders and money. Both providers already serve the purchase journey. The site sends no browser analytics events. This decision leaves checkout-click counts unavailable. Account settings, billing, and live data require owner verification at launch.
+Use Netlify Web Analytics for aggregate traffic and Gumroad's product-filtered sales dashboard for orders and money. Both providers already serve the purchase journey. The December site also requests Meta Pixel and calls PageView on load. An image fallback sends the event with JavaScript disabled. The repository has no GA4 tag, checkout-click counter, scheduled export, or long-term traffic database.
+
+## How to review results
+
+1. In the Netlify project open Analytics & metrics > Analytics. Check the time selector, pageviews for /, and Top sources. The owner observed a 24-hour window. Netlify counts IP-based visitors. Direct traffic includes requests with no usable referral. [Counting rules](https://docs.netlify.com/manage/monitoring/web-analytics/how-web-analytics-works/)
+2. In [Gumroad Analytics](https://gumroad.com/analytics), select Unmasking Control and a date range. Review the checkout funnel and completed sales. Traffic from other sources can enter Gumroad directly.
+3. In [Google Search Console](https://search.google.com/search-console), select the HTTPS site property and open Performance > Search results for Google clicks and impressions. A verification tag is present. Confirm ownership in the account.
+4. For durable history with zero added browser load, record non-overlapping daily summaries in a private spreadsheet. Use the exact interval, time zone, homepage views, broad referral counts, paid orders, refunds and net revenue. Keep IP-based daily estimates separate. Leave gaps blank. Keep raw customer exports and reporting data outside Git.
+5. In [Meta Events Manager](https://business.facebook.com/events_manager), check the web data source and PageView diagnostics. Confirm whether automatic events are enabled and check for unintended exit or support interactions. An observed script request alone cannot confirm event receipt.
 
 ## Provider comparison
 
@@ -32,14 +40,14 @@ For each reporting interval record dates, reporting zone, Netlify pageviews, bro
 
 ## Privacy and consent
 
-Visitors can open **Privacy and site measurement** in the page footer before following checkout. The host processes IP addresses and request details for delivery. The landing page does not set analytics cookies, accept relationship details, or link visits to orders. Gumroad separately processes checkout information. Limit reporting access to authorized staff. Verify the host's retention and access settings and the seller's actual data practices before launch.
+Visitors can open **Privacy and site measurement** in the page footer before following checkout. The host processes IP addresses and request details for delivery. Meta Pixel loads before any consent interaction in the current markup. Review browser storage, event payloads and consent settings before expanding tracking. Gumroad separately processes checkout information. Limit reporting access to authorized staff. Verify the host's retention and access settings and the seller's actual data practices before launch.
 
 The US review depends on jurisdiction, actual data use, and whether identifiable health information is inferred or shared. Washington's Attorney General distinguishes ordinary purchases from data processed to infer health status. Do not infer a visitor's experiences from viewing this page. Before introducing a new recipient, personalized targeting, or sensitive event data, review the applicable notice, consent, and rights obligations with qualified counsel. Cookie-free operation alone does not determine them. [Washington AG guidance](https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy)
 
 ## Operational verification
 
 1. On the authorized production site, check the team's plan, the project's Analytics status, billing impact and history window. Enable only after owner approval if activation or a charge is required.
-2. In a clean browser, open the page, expand the footer disclosure and FAQ, and follow a checkout button. Inspect the landing-page network log. Only same-origin assets should load before navigation. Checkout should open its normal Gumroad URL even with scripts disabled.
+2. In a clean browser, open the page, expand the footer disclosure and FAQ, and follow a checkout button. Inspect the landing-page network log. Check for requests to Meta as well as local resources. Verify separately with scripts disabled. Checkout should open its normal Gumroad URL even with scripts disabled.
 3. Exercise Quick exit separately. Only navigation to the weather site should result from activation. The automated exit test checks the request and referrer.
 4. Check production pageviews after the provider's reporting delay. Record the observed time range and source coverage. Use Gumroad's supported seller test flow for delivery QA. Keep test activity outside sales totals.
 5. If a dashboard is disabled, delayed, or unavailable, mark the affected metrics unavailable and continue serving the page. No analytics endpoint participates in checkout.

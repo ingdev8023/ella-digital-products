@@ -22,7 +22,7 @@ foreach ($mode in 'deploy-preview','production') {
 node tests/milestone-2.cjs
 ```
 
-The launch test serves the generated files on loopback and applies the generated headers. Chrome checks five widths, script execution, image decoding, fragment links, keyboard behavior, price, offer metadata, indexing, checkout and exit navigation. External destinations are intercepted for this test. A separate read-only browser check reached the real Gumroad checkout and displayed the product and $29.
+The launch test serves the generated files on loopback and applies the generated headers. Chrome checks five widths, script execution, image decoding, fragment links, keyboard behavior, price, offer metadata, indexing, checkout and exit navigation. External destinations are intercepted for this test. The December 13 production review confirmed the current $19 price on the page and at Gumroad. The launch suite still expects the previous CSP and same-origin request policy.
 
 ## Identity and seller checks
 
@@ -36,11 +36,11 @@ The launch test serves the generated files on loopback and applies the generated
 1. Record the approved commit, previous published deploy ID (if one exists), primary domain and project settings. Check provider status and the account's analytics/billing configuration. Seek explicit publication approval.
 2. Inspect the approved build on a Netlify preview. Confirm preview HTML and the actual HTTP response both carry noindex. Check the same URL on a physical phone when available.
 3. After authorization, publish the reviewed revision through the project's configured deployment workflow. Visit the homepage over HTTPS. Confirm 200, correct product, certificate, canonical and one-time price. Check HTTP redirects to HTTPS.
-4. Inspect the homepage response with `curl.exe -sSI https://unmaskingcontrol.netlify.app/`. Verify CSP, nosniff, no-referrer, frame denial and the permissions policy. Production also sets host-only HSTS for one year. Production should have no noindex directive on either the response or the page. Check that the sitemap, robots, favicon and share image all return the expected content.
+4. Inspect the homepage response with `curl.exe -sSI https://unmaskingcontrol.netlify.app/`. Check for the missing CSP and verify nosniff, no-referrer, frame denial and the permissions policy. Production also sets host-only HSTS for one year. Production should have no noindex directive on either the response or the page. Check that the sitemap, robots, favicon and share image all return the expected content.
 5. Reload in a fresh browser, check the console, all five purchase links across desktop and phone, the two inline images, FAQ, disclosure, and Quick Exit. Confirm Back behavior with JavaScript on and off. Check that leaving for Gumroad reaches the correct product. Record the real-device and checkout results.
 6. With the owner, verify Search Console ownership, submit the sitemap, inspect the canonical and run the live Rich Results Test. Verify Netlify traffic and Gumroad sales reports separately. See the [SEO instructions](seo-strategy.md) and [analytics verification](analytics-plan.md).
 
-The CSP permits same-origin page resources and disables browser data connections, forms, embedding, and base URL overrides. The permissions policy disables camera, microphone, location, and browser payment APIs on this origin. External links navigate normally and Gumroad controls its own checkout policies. The header file applies to both builds, with indexing and HSTS varied by context. [Netlify custom headers](https://docs.netlify.com/manage/routing/headers/)
+The December 13 deployment has no CSP. Review the intended Meta integration before restoring a restrictive policy and rerunning the launch suite. The permissions policy disables camera, microphone, location, and browser payment APIs on this origin. External links navigate normally and Gumroad controls its own checkout policies. The header file applies to both builds, with indexing and HSTS varied by context. [Netlify custom headers](https://docs.netlify.com/manage/routing/headers/)
 
 ## Rollback
 
